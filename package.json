@@ -1,0 +1,49 @@
+{
+  "name": "stripe-payment-test-page",
+  "version": "1.0.0",
+  "description": "A comprehensive testing page for Stripe payment integration with test card handling and error scenarios",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "start:node": "npx http-server",
+    "start:php": "php -S localhost:8000",
+    "dev": "npm run start",
+    "build": "echo 'No build process needed for this project'",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'Linting not configured'",
+    "format": "echo 'Formatting not configured'"
+  },
+  "keywords": [
+    "stripe",
+    "payment",
+    "test",
+    "card",
+    "pci",
+    "frontend",
+    "javascript",
+    "html",
+    "css"
+  ],
+  "author": "Developer",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/username/stripe-payment-test-page.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/stripe-payment-test-page/issues"
+  },
+  "homepage": "https://github.com/username/stripe-payment-test-page#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=12.0.0",
+    "npm": ">=6.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
