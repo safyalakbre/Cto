@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stripe Payment Test Page</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Stripe Payment Test Page</h1>
+            <p class="subtitle">Test payment processing with Stripe</p>
+        </header>
+
+        <div class="payment-wrapper">
+            <div class="payment-form-container">
+                <h2>Payment Details</h2>
+                
+                <!-- Payment Form -->
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (USD)</label>
+                        <input type="number" id="amount" name="amount" min="1" step="0.01" value="10.00" required placeholder="Enter amount">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="card-element">Credit Card Information</label>
+                        <div id="card-element" class="card-element">
+                            <!-- Stripe Elements will create form elements here -->
+                        </div>
+                        <div id="card-errors" role="alert"></div>
+                    </div>
+
+                    <button type="submit" id="submit-payment" class="submit-button">
+                        <span id="button-text">Pay Now</span>
+                        <div id="spinner" class="spinner hidden"></div>
+                    </button>
+                </form>
+
+                <!-- Success/Error Messages -->
+                <div id="payment-result" class="payment-result hidden">
+                    <div id="success-message" class="success-message hidden">
+                        <h3>Payment Successful!</h3>
+                        <p>Your payment has been processed successfully.</p>
+                        <div id="payment-details"></div>
+                    </div>
+                    
+                    <div id="error-message" class="error-message hidden">
+                        <h3>Payment Failed</h3>
+                        <p id="error-text"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-cards-info">
+                <h3>Test Card Numbers</h3>
+                <p>Use these test card numbers to simulate different scenarios:</p>
+                
+                <div class="test-card-list">
+                    <div class="test-card">
+                        <strong>Success:</strong> 4242 4242 4242 4242
+                    </div>
+                    <div class="test-card">
+                        <strong>Declined:</strong> 4000 0000 0000 0002
+                    </div>
+                    <div class="test-card">
+                        <strong>Insufficient Funds:</strong> 4000 0000 0000 9995
+                    </div>
+                    <div class="test-card">
+                        <strong>Expired Card:</strong> 4000 0000 0000 0069
+                    </div>
+                    <div class="test-card">
+                        <strong>Invalid CVC:</strong> 4000 0000 0000 0127
+                    </div>
+                </div>
+                
+                <p class="note">For all test cards, use any future date for expiry, any 3-digit CVC, and any ZIP code.</p>
+            </div>
+        </div>
+
+        <!-- Payment History -->
+        <div class="payment-history">
+            <h3>Recent Payment Attempts</h3>
+            <div id="payment-history-list">
+                <p class="no-history">No payment attempts yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/payment.js"></script>
+</body>
+</html>
